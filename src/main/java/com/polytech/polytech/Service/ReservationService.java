@@ -4,7 +4,6 @@ import com.polytech.polytech.entity.Reservation;
 import com.polytech.polytech.entity.Terrain;
 import com.polytech.polytech.entity.Utilisateur;
 import com.polytech.polytech.repository.ReservationRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,13 +13,21 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class ReservationService {
 
     private final ReservationRepository reservationRepository;
     private final UtilisateurService utilisateurService;
     private final TerrainService terrainService;
+
+    public ReservationService(
+            ReservationRepository reservationRepository,
+            UtilisateurService utilisateurService,
+            TerrainService terrainService) {
+        this.reservationRepository = reservationRepository;
+        this.utilisateurService = utilisateurService;
+        this.terrainService = terrainService;
+    }
 
     public Reservation create(Integer utilisateurId, Integer terrainId, Reservation data) {
         validateDates(data.getDateDebut(), data.getDateFin());
@@ -65,7 +72,6 @@ public class ReservationService {
         Reservation existing = getById(id);
         validateDates(data.getDateDebut(), data.getDateFin());
 
-        // The terrain and the user stay the same; only the booking details change
         if (reservationRepository.existsOverlapExcluding(
                 existing.getTerrain().getId(), id, data.getDateDebut(), data.getDateFin())) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,

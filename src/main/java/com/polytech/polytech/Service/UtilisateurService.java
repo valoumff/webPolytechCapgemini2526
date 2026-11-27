@@ -2,7 +2,6 @@ package com.polytech.polytech.Service;
 
 import com.polytech.polytech.entity.Utilisateur;
 import com.polytech.polytech.repository.UtilisateurRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -12,12 +11,16 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class UtilisateurService {
 
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder passwordEncoder;
+
+    public UtilisateurService(UtilisateurRepository utilisateurRepository, PasswordEncoder passwordEncoder) {
+        this.utilisateurRepository = utilisateurRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public Utilisateur create(Utilisateur utilisateur) {
         if (utilisateurRepository.existsByUsername(utilisateur.getUsername())) {

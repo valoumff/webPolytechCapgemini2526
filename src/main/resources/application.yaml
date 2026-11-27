@@ -2,7 +2,7 @@ spring:
   application:
     name: polytech-crud
   datasource:
-    url: jdbc://localhost:3306/polytech
+    url: jdbc:mariadb://localhost:3306/projet_api_rest
     username: Theo
     password: password
     driver-class-name: org.mariadb.jdbc.Driver

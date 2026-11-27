@@ -2,7 +2,6 @@ package com.polytech.polytech.Service;
 
 import com.polytech.polytech.entity.Terrain;
 import com.polytech.polytech.repository.TerrainRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,11 +10,14 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-@RequiredArgsConstructor
 @Transactional
 public class TerrainService {
 
     private final TerrainRepository terrainRepository;
+
+    public TerrainService(TerrainRepository terrainRepository) {
+        this.terrainRepository = terrainRepository;
+    }
 
     public Terrain create(Terrain terrain) {
         terrain.setId(null);

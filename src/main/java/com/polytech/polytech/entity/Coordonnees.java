@@ -2,13 +2,9 @@ package com.polytech.polytech.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Table(name = "coordonnees")
-@Getter @Setter @NoArgsConstructor
 public class Coordonnees {
 
     @Id
@@ -25,4 +21,39 @@ public class Coordonnees {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "terrain_id", nullable = false)
     private Terrain terrain;
+
+    public Coordonnees() {
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(String latitude) {
+        this.latitude = latitude;
+    }
+
+    public String getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(String longitude) {
+        this.longitude = longitude;
+    }
+
+    public Terrain getTerrain() {
+        return terrain;
+    }
+
+    public void setTerrain(Terrain terrain) {
+        this.terrain = terrain;
+    }
 }
