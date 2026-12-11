@@ -1,15 +1,43 @@
-<mat-form-field>
-  <mat-label>Input</mat-label>
-  <input matInput>
-</mat-form-field>
-<mat-form-field>
-  <mat-label>Select</mat-label>
-  <mat-select>
-    <mat-option value="one">First option</mat-option>
-    <mat-option value="two">Second option</mat-option>
-  </mat-select>
-</mat-form-field>
-<mat-form-field>
-  <mat-label>Textarea</mat-label>
-  <textarea matInput></textarea>
-</mat-form-field>
+<form novalidate (submit)="onSubmit($event)">
+  <mat-form-field>
+    <mat-label>Nom</mat-label>
+    <input matInput [formField]="userForm.nom">
+    @if (userForm.nom().touched() && userForm.nom().invalid()) {
+    <mat-error>{{ userForm.nom().errors()[0].message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Prénom</mat-label>
+    <input matInput [formField]="userForm.prenom">
+    @if (userForm.prenom().touched() && userForm.prenom().invalid()) {
+    <mat-error>{{ userForm.prenom().errors()[0].message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Email</mat-label>
+    <input matInput type="email" placeholder="pat@example.com" [formField]="userForm.mail">
+    @if (userForm.mail().touched() && userForm.mail().invalid()) {
+    <mat-error>{{ userForm.mail().errors()[0].message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Username</mat-label>
+    <input matInput [formField]="userForm.username">
+    @if (userForm.username().touched() && userForm.username().invalid()) {
+    <mat-error>{{ userForm.username().errors()[0].message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Password</mat-label>
+    <input matInput type="password" [formField]="userForm.password">
+    @if (userForm.password().touched() && userForm.password().invalid()) {
+    <mat-error>{{ userForm.password().errors()[0].message }}</mat-error>
+    }
+  </mat-form-field>
+
+  <button mat-flat-button type="submit">Créer le compte</button>
+</form>

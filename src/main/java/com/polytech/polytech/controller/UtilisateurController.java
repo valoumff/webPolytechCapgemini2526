@@ -22,6 +22,7 @@ public class UtilisateurController {
 
     @PostMapping
     public ResponseEntity<UtilisateurResponse> create(@RequestBody UtilisateurRequest request) {
+        System.out.println(request);
         Utilisateur utilisateur = toEntity(request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(toResponse(utilisateurService.create(utilisateur)));
